@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
+import { basePath } from "@/lib/site";
 
 export function PwaRegister() {
   useEffect(() => {
-    if (process.env.NODE_ENV !== "production") {
+    // Under a base path another site owns the origin, and its service worker (if any) handles offline use.
+    if (process.env.NODE_ENV !== "production" || basePath) {
       return;
     }
 

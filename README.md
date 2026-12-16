@@ -65,6 +65,19 @@ npm run build
 
 如需 Cloudflare Workers 适配，可在后续接入 `@cloudflare/next-on-pages`。
 
+### 纯静态导出
+
+所有页面都在构建时预渲染，数据只存在浏览器本地，因此可以导出为纯静态站点，部署到任意静态托管：
+
+```bash
+STATIC_EXPORT=1 npm run build                      # 输出到 out/
+STATIC_EXPORT=1 BASE_PATH=/suanle npm run build    # 挂在其他站点的 /suanle/ 子路径下
+```
+
+- `BASE_PATH`：子路径（以 `/` 开头，结尾不带 `/`）。设置后不注册本站的 Service Worker，离线缓存交给宿主站点。
+- `BUILD_ID`：固定构建 ID（例如提交哈希），同一份源码重复构建得到相同文件。
+- 静态导出不支持 `next.config.ts` 中的响应头，需要时请在托管平台配置。
+
 ## 隐私
 
 当前版本不要求登录，不接入广告，不上传用户输入。收藏和历史记录通过浏览器本地存储保存。

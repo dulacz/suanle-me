@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { PwaRegister } from "@/components/providers/pwa-register";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { siteConfig } from "@/lib/site";
+import { basePath, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -18,10 +18,10 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   authors: [{ name: siteConfig.author }],
   keywords: ["算了么", "东方命理", "八字排盘", "紫微斗数", "梅花易数", "奇门遁甲", "六爻", "黄历", "塔罗"],
-  manifest: "/manifest.webmanifest",
+  manifest: `${basePath}/manifest.webmanifest`,
   icons: {
-    icon: "/favicon.svg",
-    apple: "/icon.svg",
+    icon: `${basePath}/favicon.svg`,
+    apple: `${basePath}/icon.svg`,
   },
   openGraph: {
     title: siteConfig.title,

@@ -8,6 +8,10 @@ export const siteConfig = {
   author: "suanle.me",
 };
 
+// The sub-path the site is served under (next.config.ts BASE_PATH), "" at a domain's root. next/link and the router
+// add it themselves; plain URLs such as metadata links need it added.
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 type NavItem = {
   label: string;
   href: string;
